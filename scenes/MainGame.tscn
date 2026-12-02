@@ -65,6 +65,8 @@ shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="Bossman" parent="MainGame" unique_id=502961865 instance=ExtResource("6_1hpqh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.329704, 1.8073316, 0)
+metadata/Health = 0.0
+metadata/Max_Health = 0.0
 
 [node name="AttackSpawner" type="Node3D" parent="MainGame" unique_id=2052012408]
 script = ExtResource("7_7f7ne")
