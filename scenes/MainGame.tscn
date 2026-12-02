@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://dbfl6xmjhhlcy" path="res://scripts/GameLogic.gd" id="1_t4bxf"]
 [ext_resource type="Script" uid="uid://bsamgn5a4vwup" path="res://scripts/StartMenuButtons.gd" id="3_p73vr"]
 [ext_resource type="Script" uid="uid://bfqq6od3dviql" path="res://scripts/OrbSpawner.gd" id="4_7fyak"]
-[ext_resource type="PackedScene" uid="uid://drektoqoe32n" path="res://scenes/Sphere.tscn" id="4_fpdtd"]
+[ext_resource type="PackedScene" uid="uid://drektoqoe32n" path="res://scenes/Orb.tscn" id="4_fpdtd"]
 [ext_resource type="Script" uid="uid://cuednyg14veq7" path="res://scripts/main_gui.gd" id="4_t4bxf"]
+[ext_resource type="PackedScene" uid="uid://jxl8gqxcmvgj" path="res://scenes/Attack1.tscn" id="5_fpdtd"]
+[ext_resource type="PackedScene" uid="uid://bkbryr0hjnn4m" path="res://scenes/Boss.tscn" id="6_1hpqh"]
+[ext_resource type="Script" uid="uid://vfk4nw4hbxfj" path="res://scripts/attack_spawner.gd" id="7_7f7ne"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ibkli"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -19,8 +22,9 @@ background_mode = 2
 sky = SubResource("Sky_qbsmt")
 glow_enabled = true
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
-size = Vector3(9.30127, 6.3473816, 9.473145)
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b5w2t"]
 
 [node name="GameManger" type="Node" unique_id=1741493948]
 script = ExtResource("1_t4bxf")
@@ -35,14 +39,14 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 shadow_enabled = true
 
 [node name="CSGBox3D" type="CSGBox3D" parent="MainGame" unique_id=600598442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+transform = Transform3D(16.244236, 0, 0, 0, 1, 0, 0, 0, 9.148223, 0.32565197, 0, -2.128934)
 use_collision = true
 size = Vector3(10, 1, 10)
 
 [node name="Player" parent="MainGame" unique_id=5957660 instance=ExtResource("1_p73vr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2, -1)
 metadata/health = 100.0
-metadata/speed = 5.0
+metadata/speed = 25.0
 metadata/jump_velocity = 4.5
 metadata/accelration = 2.0
 metadata/Max_Health = 100.0
@@ -51,13 +55,26 @@ metadata/Max_Health = 100.0
 
 [node name="OrbSpawner" type="Node3D" parent="MainGame" unique_id=738866843]
 script = ExtResource("4_7fyak")
-orbs = Array[PackedScene]([ExtResource("4_fpdtd")])
+orbs = Array[PackedScene]([ExtResource("4_fpdtd"), ExtResource("5_fpdtd")])
 
-[node name="MobTimer" type="Timer" parent="MainGame/OrbSpawner" unique_id=1314652129]
+[node name="OrbTimer" type="Timer" parent="MainGame/OrbSpawner" unique_id=1314652129]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MainGame/OrbSpawner" unique_id=2033329397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04272461, 4.32318, -0.7229004)
-shape = SubResource("BoxShape3D_yf5fn")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainGame/OrbSpawner" unique_id=619053973]
+transform = Transform3D(70.04, 0, 0, 0, 70.04, 0, 0, 0, 70.04, -40.527584, 0, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="Bossman" parent="MainGame" unique_id=502961865 instance=ExtResource("6_1hpqh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.329704, 1.8073316, 0)
+
+[node name="AttackSpawner" type="Node3D" parent="MainGame" unique_id=2052012408]
+script = ExtResource("7_7f7ne")
+attacks = Array[PackedScene]([ExtResource("5_fpdtd")])
+
+[node name="AttackTimer" type="Timer" parent="MainGame/AttackSpawner" unique_id=1973352546]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MainGame/AttackSpawner" unique_id=495658648]
+transform = Transform3D(70.23, 0, 0, 0, 70.23, 0, 0, 0, 70.23, 43.600006, 0, 0)
+shape = SubResource("BoxShape3D_b5w2t")
 
 [node name="Control" type="Control" parent="." unique_id=634505601]
 layout_mode = 3
@@ -105,6 +122,7 @@ offset_right = 120.0
 offset_bottom = 40.0
 
 [connection signal="MainGuiRun" from="." to="Control/MainGui" method="_on_game_manger_main_gui_run"]
-[connection signal="timeout" from="MainGame/Player/Timer" to="MainGame/Player" method="_on_timer_timeout"]
-[connection signal="timeout" from="MainGame/OrbSpawner/MobTimer" to="MainGame/OrbSpawner" method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="MainGame/Player/Timer" to="MainGame/Player" method="_on_coyotetimer_timeout"]
+[connection signal="timeout" from="MainGame/OrbSpawner/OrbTimer" to="MainGame/OrbSpawner" method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="MainGame/AttackSpawner/AttackTimer" to="MainGame/AttackSpawner" method="_on_attack_timer_timeout"]
 [connection signal="button_signal" from="Control/StartMenu" to="." method="_on_start_menu_button_signal"]
