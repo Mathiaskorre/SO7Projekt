@@ -27,3 +27,7 @@ func  _process(_delta: float) -> void:
 	health_bar.value = Player.get_meta("health")
 	health_bar_label.text = str(Player.get_meta("health"))
 #endregion
+
+
+func _on_bossman_boss_health_bar(BossID: Variant) -> void:
+	pass # Replace with function body.
