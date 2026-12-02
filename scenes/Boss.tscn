@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bkbryr0hjnn4m"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gngh"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d0u6y"]
+
+[node name="Boss" type="RigidBody3D" unique_id=394929655]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1500709040]
+mesh = SubResource("CapsuleMesh_yf5fn")
+surface_material_override/0 = SubResource("StandardMaterial3D_3gngh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=779891063]
+shape = SubResource("CapsuleShape3D_d0u6y")

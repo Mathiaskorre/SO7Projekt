@@ -8,7 +8,7 @@
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
 
-[node name="Orb3D" type="Area3D" unique_id=1358584260]
+[node name="Orb" type="Area3D" unique_id=1358584260]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=238745613]
 shape = SubResource("SphereShape3D_57qmd")

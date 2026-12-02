@@ -57,6 +57,12 @@ t={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_1="World collision"
+3d_physics/layer_2="Orb collision"
+3d_physics/layer_3="Enemy attacks collision"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

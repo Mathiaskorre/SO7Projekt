@@ -25,5 +25,7 @@ func _on_game_manger_main_gui_run() -> void:
 			print("boss health bar")
 		
 	
-
+func  _process(_delta: float) -> void:
+	health_bar.value = Player.get_meta("health")
+	health_bar_label.text = str(Player.get_meta("health"))
 #endregion

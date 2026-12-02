@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://jxl8gqxcmvgj"]
+
+[ext_resource type="Script" uid="uid://dpqippsb1644h" path="res://scripts/attack1_hitbox.gd" id="1_aeuie"]
+[ext_resource type="Script" uid="uid://b6njr2bihms7x" path="res://scenes/attack_1.gd" id="1_dsq3m"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aeuie"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_dsq3m"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bdpxo"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wg0a5"]
+
+[node name="Attack1" type="Area3D" unique_id=1994663857]
+script = ExtResource("1_dsq3m")
+
+[node name="DirectionChange" type="Timer" parent="." unique_id=1551141904]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1756977043]
+shape = SubResource("SphereShape3D_aeuie")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1601937204]
+mesh = SubResource("SphereMesh_dsq3m")
+surface_material_override/0 = SubResource("StandardMaterial3D_bdpxo")
+
+[node name="Attack1Hitbox" type="Area3D" parent="." unique_id=1264106515]
+script = ExtResource("1_aeuie")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Attack1Hitbox" unique_id=2091703758]
+shape = SubResource("SphereShape3D_wg0a5")
+
+[connection signal="timeout" from="DirectionChange" to="." method="_on_direction_change_timeout"]
